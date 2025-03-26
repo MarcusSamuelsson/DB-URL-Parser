@@ -129,7 +129,7 @@ public class MySQLURLParser implements DbURLParser {
     }
 
     @Override
-    public MySQLProperties ParseURL(String url) {
+    public MySQLProperties parseURL(String url) {
         if(canHandleWithURI(url)) {
             try {
                 parseWithURI(url);
@@ -141,6 +141,6 @@ public class MySQLURLParser implements DbURLParser {
             parseNonURI(url);
         }
 
-        return new MySQLProperties(host, failovers.toArray(new String[failovers.size()]), port, db, properties);
+        return new MySQLProperties(host, failovers, port, db, properties);
     }
 }

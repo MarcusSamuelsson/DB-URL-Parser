@@ -2,6 +2,7 @@ import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws IllegalAccessException {
+        DbParserFactory dbParserFactory = new DbParserFactory();
         String[] url = {
                 "jdbc:postgresql:database",
                 "jdbc:postgresql:/",
@@ -74,13 +75,14 @@ public class Main {
                 "jdbc:oracle:thin:@//localhost:1521/mydb?oracle.net.CONNECT_TIMEOUT=15000&oracle.jdbc.ReadTimeout=30000"
         };
 
+
         for (int i = 0; i < url.length; i++) {
             try {
-                DatabaseURLParser dbParser = new DatabaseURLParser(url[i]);
+                DatabaseData db = dbParserFactory.getParsed(url[i]);
 
                 System.out.println("-------------------------------------");
                 System.out.println("----- Test for index " + i + " ------");
-                System.out.println(dbParser.printAll());
+                System.out.println(db.printAll());
                 System.out.println("----- End of test for " + i + " -----");
                 System.out.println("-------------------------------------");
                 System.out.println();

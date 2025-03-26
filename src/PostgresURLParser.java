@@ -73,7 +73,7 @@ public class PostgresURLParser implements DbURLParser {
     }
 
     @Override
-    public PostgresProperties ParseURL(String url) {
+    public PostgresProperties parseURL(String url) {
         if(canHandleWithURI(url)) {
             try {
                 parseWithURI(url);
@@ -83,6 +83,6 @@ public class PostgresURLParser implements DbURLParser {
             }
         }
 
-        return new PostgresProperties(host, failovers.toArray(new String[failovers.size()]), port, db, properties);
+        return new PostgresProperties(host, failovers, port, db, properties);
     }
 }

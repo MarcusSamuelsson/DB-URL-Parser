@@ -1,14 +1,15 @@
+import java.util.List;
 import java.util.Map;
 
 public class MySQLProperties implements DatabaseData{
     private static final String scheme = "mysql";
     private String host;
-    private String[] failovers;
+    private List<String> failovers;
     private int port;
     private String db;
     private Map<String, String> props;
 
-    public MySQLProperties(String host, String[] failovers, int port, String db, Map<String, String> props) {
+    public MySQLProperties(String host, List<String> failovers, int port, String db, Map<String, String> props) {
         this.host = host;
         this.failovers = failovers;
         this.port = port;
@@ -28,15 +29,15 @@ public class MySQLProperties implements DatabaseData{
 
     @Override
     public String getFailover(int index) {
-        if (index < 0 || index >= failovers.length) {
+        if (index < 0 || index >= failovers.size()) {
             throw new ArrayIndexOutOfBoundsException("Index out of bounds: " + index);
         }
 
-        return failovers[index];
+        return failovers.get(index);
     }
 
     @Override
-    public String[] getFailovers() {
+    public List<String> getFailovers() {
         return failovers;
     }
 
@@ -66,12 +67,12 @@ public class MySQLProperties implements DatabaseData{
 
     @Override
     public int getFailoverCount() {
-        return failovers.length;
+        return failovers.size();
     }
 
     @Override
     public boolean hasFailovers() {
-        return failovers.length > 0;
+        return failovers.size() > 0;
     }
 
     @Override
@@ -110,5 +111,56 @@ public class MySQLProperties implements DatabaseData{
     @Override
     public String getDbName() {
         return db;
+    }
+
+    @Override
+    public void setHost(String host) {
+        this.host = host;
+    }
+
+    @Override
+    public void setDbName(String dbName) {
+        this.db = dbName;
+    }
+
+    @Override
+    public void setFailover(int index, String failover) {
+        this.failovers.set(index, failover);
+    }
+
+    @Override
+    public void setPropValue(String prop, String value) {
+        this.props.put(prop, value);
+    }
+
+    @Override
+    public void setPort(int port) {
+        this.port = port;
+    }
+
+    @Override
+    public void addFailover(String failover) {
+        this.failovers.add(failover);
+    }
+
+    @Override
+    public void addProp(String prop, String value) {
+        this.props.put(prop, value);
+    }
+
+    @Override
+    public void removeFailover(int index) {
+        if (index < 0 || index >= failovers.size()) {
+            throw new ArrayIndexOutOfBoundsException("Index out of bounds: " + index);
+        }
+        this.failovers.remove(index);
+    }
+
+    @Override
+    public void removeProp(String prop) {
+        if (!props.containsKey(prop)) {
+            throw new NullPointerException("Property not found: " + prop);
+        }
+        this.props.remove(prop);
     }
 }
