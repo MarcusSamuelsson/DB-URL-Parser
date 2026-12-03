@@ -1,16 +1,16 @@
 public class DbParserFactory {
-    public static DbURLParser getParser(String url) throws IllegalAccessException {
+    public static DatabaseData getParsed(String url) throws IllegalAccessException {
         String[] urlSplit = url.split(":");
 
         switch (urlSplit[1]) {
             case "postgresql":
-                return new PostgresURLParser();
+                return new PostgresURLParser().parseURL(url);
             case "mysql":
-                return new MySQLURLParser();
+                return new MySQLURLParser().parseURL(url);
             case "oracle":
                 switch (urlSplit[2]) {
                     case "thin":
-                        return new OracleURLParser();
+                        return new OracleURLParser().parseURL(url);
 
                     default:
                         throw new IllegalAccessException("Unsupported oracle type");

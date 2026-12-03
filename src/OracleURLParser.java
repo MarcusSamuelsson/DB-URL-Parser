@@ -11,7 +11,7 @@ public class OracleURLParser implements DbURLParser {
     private URI uri;
     private String host = "localhost";
     private int port = 1521;
-    private String db = "orlc";
+    private String db = "orcl";
     private Map<String, String> properties = new HashMap<>();
     private List<String> failovers = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class OracleURLParser implements DbURLParser {
     private void parseWithURI(String url) throws URISyntaxException {
         String cleanURI = url.substring(url.indexOf("@") + 1);
 
-        cleanURI = "oracle:" + cleanURI;
+        cleanURI = url.contains("//") ? "oracle:" + cleanURI : "oracle://" + cleanURI;
 
         // Regex to extract the first host and port
         Pattern pattern = Pattern.compile("//([^/,]+)(.*)/");
@@ -33,7 +33,7 @@ public class OracleURLParser implements DbURLParser {
         if (matcher.find()) {
             failoverAddresses = matcher.group(2);
 
-            if(!failoverAddresses.equals("")) {
+            if (!failoverAddresses.equals("")) {
                 cleanURI = cleanURI.replace(failoverAddresses, "");
                 failoverAddresses = failoverAddresses.substring(1);
             }
@@ -42,7 +42,7 @@ public class OracleURLParser implements DbURLParser {
         String[] failoverList = new String[0];
 
         // Split the failover addresses
-        if(!failoverAddresses.equals(""))
+        if (!failoverAddresses.equals(""))
             failoverList = failoverAddresses.split(",");
 
         for (String failover : failoverList) {
@@ -68,7 +68,9 @@ public class OracleURLParser implements DbURLParser {
             String[] queryPairs = query.split("&");
             for (String queryPair : queryPairs) {
                 String[] querySplit = queryPair.split("=");
-                properties.put(querySplit[0], querySplit[1]);
+                if (querySplit.length == 2) {
+                    properties.put(querySplit[0], querySplit[1]);
+                }
             }
         }
     }
@@ -131,7 +133,7 @@ public class OracleURLParser implements DbURLParser {
     }
 
     @Override
-    public OracleProperties ParseURL(String url) {
+    public OracleProperties parseURL(String url) {
         if(canHandleWithURI(url)) {
             try {
                 parseWithURI(url);
@@ -144,6 +146,6 @@ public class OracleURLParser implements DbURLParser {
         }
 
 
-        return new OracleProperties(host, failovers.toArray(new String[failovers.size()]), port, db, properties);
+        return new OracleProperties(host, failovers, port, db, properties);
     }
 }

@@ -1,5 +1,4 @@
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class DbParserFactoryTest {
@@ -7,29 +6,29 @@ class DbParserFactoryTest {
     @Test
     void testGetParserPostgres() throws IllegalAccessException {
         String url = "jdbc:postgresql://localhost:5432/mydb";
-        DbURLParser parser = DbParserFactory.getParser(url);
-        assertTrue(parser instanceof PostgresURLParser);
+        DatabaseData parser = DbParserFactory.getParsed(url);
+        assertTrue(parser instanceof PostgresProperties);
     }
 
     @Test
     void testGetParserMySQL() throws IllegalAccessException {
         String url = "jdbc:mysql://localhost:3306/mydb";
-        DbURLParser parser = DbParserFactory.getParser(url);
-        assertTrue(parser instanceof MySQLURLParser);
+        DatabaseData parser = DbParserFactory.getParsed(url);
+        assertTrue(parser instanceof MySQLProperties);
     }
 
     @Test
     void testGetParserOracleThin() throws IllegalAccessException {
         String url = "jdbc:oracle:thin:@localhost:1521:orcl";
-        DbURLParser parser = DbParserFactory.getParser(url);
-        assertTrue(parser instanceof OracleURLParser);
+        DatabaseData parser = DbParserFactory.getParsed(url);
+        assertTrue(parser instanceof OracleProperties);
     }
 
     @Test
     void testGetParserUnsupportedOracleType() {
         String url = "jdbc:oracle:other:@localhost:1521:orcl";
         Exception exception = assertThrows(IllegalAccessException.class, () -> {
-            DbParserFactory.getParser(url);
+            DbParserFactory.getParsed(url);
         });
 
         String expectedMessage = "Unsupported oracle type";
@@ -41,7 +40,7 @@ class DbParserFactoryTest {
     void testGetParserUnsupportedDatabase() {
         String url = "jdbc:unsupported://localhost:1521:orcl";
         Exception exception = assertThrows(IllegalAccessException.class, () -> {
-            DbParserFactory.getParser(url);
+            DbParserFactory.getParsed(url);
         });
 
         String expectedMessage = "Unsupported database type";
